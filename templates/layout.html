@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ meta.title if meta else 'k6 Web Report' }}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="{{ url_for('static', filename='styles.css') }}" rel="stylesheet" />
+  <style>
+    :root{
+      --bg: {{ theme.bg if theme else '#fff' }};
+      --text: {{ theme.text if theme else '#141414' }};
+      --muted: {{ theme.muted if theme else '#6b7280' }};
+      --primary: {{ theme.primary if theme else '#007ecc' }};
+      --accent: {{ theme.accent if theme else '#ffa31a' }};
+      --border: {{ theme.border if theme else '#e5e7eb' }};
+    }
+  </style>
+</head>
+<body>
+  <div class="page-border"></div>
+  <header class="topbar">
+    <div class="brand">
+      {% if meta and meta.client %}
+        {% if meta.get('logo_path') %}
+          <img src="{{ meta.logo_path }}" alt="logo" />
+        {% else %}
+          <div class="logo-dot"></div>
+        {% endif %}
+      {% endif %}
+      <div class="brand-text">
+        <div class="company">{{ meta.client if meta else 'Client' }}</div>
+        <div class="sub">{{ meta.environment if meta else '' }}</div>
+      </div>
+    </div>
+    <div class="gen">
+      <div class="muted">Generated</div>
+      <div>{{ meta.created_at if meta else '' }}</div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div>k6 Web Report</div>
+    <div class="muted">Print this page to export PDF</div>
+  </footer>
+</body>
+</html>

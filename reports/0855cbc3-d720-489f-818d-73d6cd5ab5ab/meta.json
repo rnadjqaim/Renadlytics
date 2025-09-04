@@ -1,0 +1,15 @@
+{
+  "title": "mbr",
+  "client": "N/A",
+  "environment": "N/A",
+  "owner": "devops",
+  "notes": "",
+  "theme": "light",
+  "created_at": "2025-09-03 16:19:43 +03",
+  "sla": {
+    "p90_ms": 800.0,
+    "error_rate_pct": 1.0,
+    "availability_pct": 99.0,
+    "apdex_t_ms": 300.0
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "metrics": {
+    "requests": 0,
+    "avg_ms": 0.0,
+    "p50": 0.0,
+    "p90": 0.0,
+    "p95": 0.0,
+    "p99": 0.0,
+    "error_rate_pct": 0.0,
+    "availability_pct": 100.0,
+    "avg_vus": 0.0,
+    "hits_per_sec": 0.0,
+    "apdex": 0.0
+  },
+  "per_status": {},
+  "window": {
+    "start": "-",
+    "end": "-",
+    "duration": "0:00:00"
+  }
+}

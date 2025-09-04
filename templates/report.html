@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% block content %}
+<h1 class="title">{{ meta.title }}</h1>
+<p class="muted">{{ meta.notes }}</p>
+
+<section class="kpis">
+  <div class="kpi"><div class="k">Requests</div><div class="v">{{ '{:,}'.format(summary.metrics.requests) }}</div></div>
+  <div class="kpi"><div class="k">Avg (ms)</div><div class="v">{{ '%.0f' % summary.metrics.avg_ms }}</div></div>
+  <div class="kpi"><div class="k">P90 (ms)</div><div class="v">{{ '%.0f' % summary.metrics.p90 }}</div></div>
+  <div class="kpi"><div class="k">P95 (ms)</div><div class="v">{{ '%.0f' % summary.metrics.p95 }}</div></div>
+  <div class="kpi"><div class="k">P99 (ms)</div><div class="v">{{ '%.0f' % summary.metrics.p99 }}</div></div>
+  <div class="kpi"><div class="k">Error Rate</div><div class="v">{{ '%.2f' % summary.metrics.error_rate_pct }}%</div></div>
+  <div class="kpi"><div class="k">Availability</div><div class="v">{{ '%.2f' % summary.metrics.availability_pct }}%</div></div>
+  <div class="kpi"><div class="k">Avg VUs</div><div class="v">{{ '%.1f' % summary.metrics.avg_vus }}</div></div>
+  <div class="kpi"><div class="k">Hits/sec</div><div class="v">{{ '%.2f' % summary.metrics.hits_per_sec }}</div></div>
+</section>
+
+<section class="grid2">
+  <div class="card">
+    <h2>Test Window</h2>
+    <div class="muted">Start</div><div>{{ summary.window.start }}</div>
+    <div class="muted">End</div><div>{{ summary.window.end }}</div>
+    <div class="muted">Duration</div><div>{{ summary.window.duration }}</div>
+  </div>
+  <div class="card">
+    <h2>Status Codes</h2>
+    <table class="table">
+      <thead><tr><th>Status</th><th>Count</th><th>%</th></tr></thead>
+      <tbody>
+      {% set total = 0 %}
+      {% for v in summary.per_status.values() %}{% set total = total + v %}{% endfor %}
+      {% for s in summary.per_status.keys()|sort %}
+        {% set c = summary.per_status[s] %}
+        <tr>
+          <td>{{ s }}</td>
+          <td>{{ c }}</td>
+          <td>{{ '%.2f' % ( (c / (total or 1))*100 ) }}%</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="charts">
+  {% if plots.vus %}<div class="card"><h2>Virtual Users Over Time</h2><img src="{{ plots.vus }}" /></div>{% endif %}
+  {% if plots.rt  %}<div class="card"><h2>Response Time Over Time (ms)</h2><img src="{{ plots.rt }}" /></div>{% endif %}
+  {% if plots.err %}<div class="card"><h2>Error Rate Over Time (%)</h2><img src="{{ plots.err }}" /></div>{% endif %}
+</section>
+
+<section class="card">
+  <h2>Endpoints (CSV)</h2>
+  {% if endpoints_csv %}
+    <a class="btn" href="{{ endpoints_csv }}">Download CSV</a>
+    <p class="muted">Open in Excel to sort by P90 or errors</p>
+  {% else %}
+    <p class="muted">No per-URL data available</p>
+  {% endif %}
+</section>
+
+<div class="toolbar">
+  <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  <a class="btn secondary" href="{{ url_for('index') }}">Create another report</a>
+</div>
+{% endblock %}

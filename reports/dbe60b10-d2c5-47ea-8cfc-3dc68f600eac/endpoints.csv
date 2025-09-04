@@ -1,0 +1,2 @@
+URL,samples,avg_ms,p90_ms,p95_ms,max_ms,err_rate_pct
+https://vpce-0b977242e130941f5-ym5g9h53-eu-central-1a.execute-api.eu-central-1.vpce.amazonaws.com/stg/evaluate_writing,68,276.9554980147059,241.03588560000006,505.78736789999977,1856.89324,0.0
